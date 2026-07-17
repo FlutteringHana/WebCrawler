@@ -1,0 +1,32 @@
+{
+  "root_path": "data/user/your-username/work/",
+  "download_dir": "./downloads",
+  "request_delay": 1.0,
+  "scan_request_delay": 0.5,
+  "max_download_retries": 3,
+  "max_scan_retries": 3,
+  "retry_delay": 2.0,
+  "timeout": {
+    "list_directory": 30,
+    "download_link": 30,
+    "download_file": 60
+  },
+  "files": {
+    "scan_state": "scan_state.json",
+    "download_progress": "download_progress.json",
+    "error_log": "crawler_errors.jsonl",
+    "tree_output": "download_tree.txt"
+  },
+  "api": {
+    "file_list_url": "https://www.genescloud.cn/api/v2/manager/file_list/",
+    "download_link_url": "https://www.genescloud.cn/api/v2/manager/file_handle/download_file/{path}"
+  },
+  "headers": {
+    "authorization": "Bearer YOUR_TOKEN_HERE",
+    "referer": "https://www.genescloud.cn/project/data/ChartData",
+    "accept": "application/json",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+  },
+  "resume": true,
+  "preserve_remote_tree": true
+}

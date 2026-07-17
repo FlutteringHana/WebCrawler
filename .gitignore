@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Local config and secrets
+config.json
+.env
+
+# Downloaded data and runtime state
+downloads/
+Temp/
+*.part
+scan_state.json
+download_progress.json
+crawler_errors.jsonl
+download_tree.txt
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
