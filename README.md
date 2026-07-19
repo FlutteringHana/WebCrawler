@@ -1,43 +1,46 @@
 # GenesCloud WebCrawler
 
-一个用于批量扫描并下载 GenesCloud 文件的 Python 爬虫。脚本支持 BFS 目录遍历、异常重试、进度保存、断点续跑，并在下载完成后输出本地下载目录的树状结构。
+[![English](https://img.shields.io/badge/Language-English-blue)](README.md)
+[![中文](https://img.shields.io/badge/语言-中文-green)](README_zh.md)
 
-## 功能
+A Python crawler for batch scanning and downloading files from GenesCloud. It supports BFS directory traversal, automatic retries, resumable scan state, resumable download progress, and a final tree view of the downloaded folder.
 
-- 按远端目录结构保存下载文件
-- 扫描目录时自动重试网络异常和 5xx 错误
-- 下载失败后自动重新获取下载链接并重试
-- 自动保存扫描状态到 `scan_state.json`
-- 自动保存下载进度到 `download_progress.json`
-- 自动记录异常到 `crawler_errors.jsonl`
-- 下载完成后输出并保存目录树到 `download_tree.txt`
+## Features
 
-## 环境要求
+- Save downloaded files with the remote directory structure preserved
+- Retry network errors and 5xx responses while scanning directories
+- Re-fetch temporary download links and retry failed downloads
+- Save scan state to `scan_state.json`
+- Save download progress to `download_progress.json`
+- Record errors to `crawler_errors.jsonl`
+- Print and save the final download tree to `download_tree.txt`
+
+## Requirements
 
 - Python 3.10+
 - requests
 
-安装依赖：
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 配置
+## Configuration
 
-首次使用时复制配置模板：
+Copy the example config before first use:
 
 ```bash
 copy config.example.json config.json
 ```
 
-在 macOS / Linux 中使用：
+On macOS / Linux:
 
 ```bash
 cp config.example.json config.json
 ```
 
-然后编辑 `config.json`：
+Then edit `config.json`:
 
 ```json
 {
@@ -48,51 +51,78 @@ cp config.example.json config.json
 }
 ```
 
-也可以不把 token 写进文件，改用环境变量：
+You can also avoid writing the token into `config.json` and use an environment variable instead:
 
 ```bash
 set GENESCLOUD_AUTHORIZATION=Bearer YOUR_TOKEN_HERE
 ```
 
-PowerShell：
+PowerShell:
 
 ```powershell
 $env:GENESCLOUD_AUTHORIZATION="Bearer YOUR_TOKEN_HERE"
 ```
 
-## 运行
+`config.json` is ignored by Git to prevent accidentally committing your personal token.
+
+## Usage
 
 ```bash
 python crawler.py
 ```
 
-运行过程中会生成：
+Runtime files:
 
-- `downloads/`：下载文件目录
-- `scan_state.json`：扫描状态，用于断点续跑
-- `download_progress.json`：下载进度
-- `crawler_errors.jsonl`：异常日志
-- `download_tree.txt`：下载目录树
+- `downloads/`: downloaded files
+- `scan_state.json`: scan state for resuming directory traversal
+- `download_progress.json`: download progress
+- `crawler_errors.jsonl`: error log
+- `download_tree.txt`: final download directory tree
 
+These runtime files are ignored by Git.
 
-## 主要配置项
+## Main Config Options
 
-| 配置项 | 说明 |
+| Option | Description |
 | --- | --- |
-| `root_path` | GenesCloud 远端根目录 |
-| `download_dir` | 本地下载目录 |
-| `request_delay` | 每个文件下载后的等待秒数 |
-| `scan_request_delay` | 每次目录扫描后的等待秒数 |
-| `max_download_retries` | 单个文件下载失败后的最大重试次数 |
-| `max_scan_retries` | 单个目录扫描失败后的最大重试次数 |
-| `retry_delay` | 重试基础等待秒数，会按尝试次数递增 |
-| `resume` | 是否从 `scan_state.json` 恢复扫描 |
-| `preserve_remote_tree` | 是否保留远端目录结构 |
+| `root_path` | Remote GenesCloud root path |
+| `download_dir` | Local download directory |
+| `request_delay` | Delay in seconds after each file download |
+| `scan_request_delay` | Delay in seconds after each directory scan |
+| `max_download_retries` | Max retries for each failed file download |
+| `max_scan_retries` | Max retries for each failed directory scan |
+| `retry_delay` | Base retry delay in seconds; increases by attempt number |
+| `resume` | Whether to resume scanning from `scan_state.json` |
+| `preserve_remote_tree` | Whether to preserve the remote directory structure locally |
 
-## 文件说明
+## Before Pushing To GitHub
 
-- `crawler.py`：主入口，负责读取配置、扫描文件、下载文件和输出目录树
-- `BFS.py`：BFS 目录扫描、扫描状态保存、扫描异常重试
-- `download.py`：下载链接获取和文件流式下载
-- `config_loader.py`：读取并合并 `config.json`
-- `config.example.json`：可提交到仓库的配置模板
+Check the working tree:
+
+```bash
+git status
+```
+
+Make sure these files are not committed:
+
+- `config.json`
+- `downloads/`
+- `scan_state.json`
+- `download_progress.json`
+- `crawler_errors.jsonl`
+- `download_tree.txt`
+
+If any of them were already tracked by Git, remove them from the index:
+
+```bash
+git rm --cached config.json scan_state.json download_progress.json crawler_errors.jsonl download_tree.txt
+git rm -r --cached downloads
+```
+
+## Project Files
+
+- `crawler.py`: main entry point; loads config, scans files, downloads files, and prints the directory tree
+- `BFS.py`: BFS directory scanning, scan-state persistence, and scan retry handling
+- `download.py`: temporary download-link retrieval and streaming file download
+- `config_loader.py`: loads and merges `config.json`
+- `config.example.json`: safe config template for committing to the repository
